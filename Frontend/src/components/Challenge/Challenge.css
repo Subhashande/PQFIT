@@ -1,0 +1,322 @@
+.pq-challenge {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #f2efe7;
+  color: #111827;
+  /* 1 unit == 1 PDF point == 1 CSS px at a 1440px viewport. */
+  --pq-u: calc(min(100vw, 1440px) / 1440);
+  --pq-challenge-green: #33fa49;
+  --pq-challenge-line: #d1d5db;
+  --pq-challenge-value: #111827;
+  --pq-challenge-body: #1f2937;
+  --pq-challenge-muted: #4b5563;
+  --pq-challenge-label: #6b7280;
+}
+
+.pq-challenge__inner {
+  position: relative;
+  width: min(100%, 1440px);
+  aspect-ratio: 1672 / 941;
+  margin: 0 auto;
+}
+
+.pq-challenge__visual {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+  pointer-events: none;
+}
+
+.pq-challenge__content {
+  position: absolute;
+  top: calc(150 * var(--pq-u));
+  left: calc(36 * var(--pq-u));
+  width: calc(520 * var(--pq-u));
+}
+
+.pq-challenge__label {
+  margin: 0 0 calc(21 * var(--pq-u));
+  padding-left: calc(4 * var(--pq-u));
+  color: var(--pq-challenge-label);
+  font-size: calc(12 * var(--pq-u));
+  line-height: 1;
+  letter-spacing: 0.021em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.pq-challenge__title {
+  margin: 0;
+  color: #000000;
+  font-family: var(--pq-heading-font);
+  font-size: calc(53 * var(--pq-u));
+  line-height: calc(61 * var(--pq-u));
+  letter-spacing: 0.038em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.pq-challenge__title-line {
+  display: block;
+}
+
+.pq-challenge__accent {
+  color: var(--pq-challenge-green);
+}
+
+.pq-challenge__description {
+  max-width: calc(400 * var(--pq-u));
+  margin: calc(23 * var(--pq-u)) 0 0;
+  color: var(--pq-challenge-body);
+  font-size: calc(16 * var(--pq-u));
+  line-height: calc(24 * var(--pq-u));
+  letter-spacing: 0.012em;
+  font-weight: 400;
+}
+
+.pq-challenge__description-line {
+  display: block;
+}
+
+.pq-challenge__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(204 * var(--pq-u));
+  height: calc(48 * var(--pq-u));
+  margin-top: calc(21 * var(--pq-u));
+  padding: 0 calc(24 * var(--pq-u));
+  border-radius: 999px;
+  background: #06120b;
+  color: var(--pq-white);
+  font-size: calc(14 * var(--pq-u));
+  line-height: 1;
+  font-weight: 400;
+  box-shadow: 0 0 12px rgba(6, 18, 11, 0.1);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pq-challenge__cta:hover {
+  box-shadow: 0 0 16px rgba(6, 18, 11, 0.18);
+}
+
+.pq-challenge__cta-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(24 * var(--pq-u));
+  height: calc(24 * var(--pq-u));
+  border-radius: 999px;
+  background: var(--pq-neon);
+  color: var(--pq-black);
+  flex-shrink: 0;
+}
+
+.pq-challenge__cta-icon svg {
+  width: calc(18 * var(--pq-u));
+  height: calc(18 * var(--pq-u));
+}
+
+.pq-challenge__rule {
+  width: calc(512 * var(--pq-u));
+  height: max(1px, calc(2 * var(--pq-u)));
+  margin-top: calc(46 * var(--pq-u));
+  background: var(--pq-challenge-line);
+}
+
+.pq-challenge__stats {
+  display: grid;
+  grid-template-columns: calc(143 * var(--pq-u)) calc(163 * var(--pq-u)) auto;
+  margin-top: calc(28 * var(--pq-u));
+}
+
+.pq-challenge__stat {
+  position: relative;
+}
+
+.pq-challenge__stat-value {
+  margin: 0;
+  color: var(--pq-challenge-value);
+  font-family: var(--pq-heading-font);
+  font-size: calc(30 * var(--pq-u));
+  line-height: calc(30 * var(--pq-u));
+  letter-spacing: 0.012em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.pq-challenge__stat-label {
+  margin: calc(12 * var(--pq-u)) 0 0;
+  color: var(--pq-challenge-muted);
+  font-size: calc(11 * var(--pq-u));
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.pq-challenge__stat + .pq-challenge__stat::before {
+  content: '';
+  position: absolute;
+  top: calc(-2 * var(--pq-u));
+  left: calc(-18 * var(--pq-u));
+  width: max(1px, calc(2 * var(--pq-u)));
+  background: var(--pq-challenge-line);
+}
+
+.pq-challenge__stat:nth-child(2)::before {
+  height: calc(67 * var(--pq-u));
+}
+
+.pq-challenge__stat:nth-child(3)::before {
+  height: calc(57 * var(--pq-u));
+}
+
+/* Laptop / tablet: single column flow, visual moved below the copy. */
+@media (max-width: 1023px) {
+  .pq-challenge__inner {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding: 40px 32px 0;
+  }
+
+  .pq-challenge__content {
+    position: static;
+    order: 1;
+    width: 100%;
+  }
+
+  .pq-challenge__visual {
+    position: static;
+    order: 2;
+    width: calc(100% + 64px);
+    height: auto;
+    /* The composite is shown whole, never re-cropped. */
+    aspect-ratio: 1672 / 941;
+    margin: 32px -32px 0;
+  }
+
+  .pq-challenge__label {
+    margin-bottom: 14px;
+    font-size: 11px;
+  }
+
+  .pq-challenge__title {
+    font-size: clamp(38px, 6.6vw, 62px);
+    line-height: 1.09;
+  }
+
+  .pq-challenge__description {
+    max-width: 30rem;
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .pq-challenge__cta {
+    width: 204px;
+    height: 48px;
+    margin-top: 22px;
+    padding: 0 24px;
+    font-size: 14px;
+  }
+
+  .pq-challenge__cta-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .pq-challenge__cta-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .pq-challenge__rule {
+    width: 100%;
+    height: 2px;
+    margin-top: 32px;
+  }
+
+  .pq-challenge__stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 22px;
+    padding-bottom: 36px;
+  }
+
+  .pq-challenge__stat + .pq-challenge__stat::before {
+    content: none;
+  }
+
+  .pq-challenge__stat + .pq-challenge__stat {
+    border-left: 1px solid var(--pq-challenge-line);
+    padding-left: 14px;
+  }
+
+  .pq-challenge__stat:not(:last-child) {
+    padding-right: 14px;
+  }
+
+  .pq-challenge__stat-value {
+    font-size: 26px;
+    line-height: 1.1;
+  }
+
+  .pq-challenge__stat:last-child .pq-challenge__stat-value {
+    font-size: 21px;
+  }
+
+  .pq-challenge__stat-label {
+    margin-top: 10px;
+    font-size: 12px;
+  }
+}
+
+/* Mobile: statistics stack so nothing overflows. */
+@media (max-width: 767px) {
+  .pq-challenge__inner {
+    padding: 32px 16px 0;
+  }
+
+  .pq-challenge__visual {
+    width: calc(100% + 32px);
+    aspect-ratio: 1672 / 941;
+    margin: 26px -16px 0;
+  }
+
+  .pq-challenge__title {
+    font-size: clamp(34px, 11.2vw, 52px);
+  }
+
+  .pq-challenge__description {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .pq-challenge__stats {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 32px;
+  }
+
+  .pq-challenge__stat + .pq-challenge__stat {
+    margin-top: 16px;
+    border-left: 0;
+    border-top: 1px solid var(--pq-challenge-line);
+    padding: 16px 0 0;
+  }
+
+  .pq-challenge__stat:not(:last-child) {
+    padding-right: 0;
+  }
+
+  .pq-challenge__stat-value,
+  .pq-challenge__stat:last-child .pq-challenge__stat-value {
+    font-size: 26px;
+  }
+}
