@@ -4,7 +4,13 @@ import { useState } from 'react'
 import logoMark from '../../assets/images/logo-mark.png'
 import './Navbar.css'
 
-const navLinks = ['Members', 'Trainers', 'For Gyms', 'How It Works', 'About']
+const navLinks = [
+  { label: 'Members', href: '#community' },
+  { label: 'Trainers', href: '#network' },
+  { label: 'For Gyms', href: '#network' },
+  { label: 'How It Works', href: '#consistency-loop' },
+  { label: 'About', href: '#network' },
+]
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
@@ -22,9 +28,9 @@ function Navbar() {
         </a>
 
         <nav className="pq-navbar__links" aria-label="Primary navigation">
-          {navLinks.map((item) => (
-            <a key={item} className="pq-navbar__link" href="/">
-              {item}
+          {navLinks.map(({ label, href }) => (
+            <a key={label} className="pq-navbar__link" href={href}>
+              {label}
             </a>
           ))}
         </nav>
@@ -64,9 +70,9 @@ function Navbar() {
             transition={{ duration: 0.24, ease: 'easeOut' }}
           >
             <nav className="pq-navbar__mobile-links" aria-label="Mobile navigation">
-              {navLinks.map((item) => (
-                <a key={item} className="pq-navbar__mobile-link" href="/" onClick={closeMenu}>
-                  {item}
+              {navLinks.map(({ label, href }) => (
+                <a key={label} className="pq-navbar__mobile-link" href={href} onClick={closeMenu}>
+                  {label}
                 </a>
               ))}
               <a className="pq-navbar__mobile-link pq-navbar__mobile-link--login" href="/" onClick={closeMenu}>

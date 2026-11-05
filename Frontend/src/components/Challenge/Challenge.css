@@ -2,15 +2,15 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  background: #f2efe7;
+  background: #ffffff;
   color: #111827;
   /* 1 unit == 1 PDF point == 1 CSS px at a 1440px viewport. */
   --pq-u: calc(min(100vw, 1440px) / 1440);
   --pq-challenge-green: #33fa49;
-  --pq-challenge-line: #d1d5db;
-  --pq-challenge-value: #111827;
-  --pq-challenge-body: #1f2937;
-  --pq-challenge-muted: #4b5563;
+  --pq-challenge-line: #c2c7d0;
+  --pq-challenge-value: #000000;
+  --pq-challenge-body: #111827;
+  --pq-challenge-muted: #374151;
   --pq-challenge-label: #6b7280;
 }
 
@@ -19,6 +19,21 @@
   width: min(100%, 1440px);
   aspect-ratio: 1672 / 941;
   margin: 0 auto;
+  background: #ffffff;
+}
+
+.pq-challenge__inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.85) 25%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  pointer-events: none;
+  z-index: 1;
 }
 
 .pq-challenge__visual {
@@ -30,6 +45,7 @@
   object-position: center;
   user-select: none;
   pointer-events: none;
+  z-index: 0;
 }
 
 .pq-challenge__content {
@@ -37,6 +53,7 @@
   top: calc(150 * var(--pq-u));
   left: calc(36 * var(--pq-u));
   width: calc(520 * var(--pq-u));
+  z-index: 2;
 }
 
 .pq-challenge__label {
@@ -185,6 +202,10 @@
     flex-direction: column;
     height: auto;
     padding: 40px 32px 0;
+  }
+
+  .pq-challenge__inner::after {
+    display: none;
   }
 
   .pq-challenge__content {
