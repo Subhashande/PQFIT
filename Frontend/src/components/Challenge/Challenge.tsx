@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ChevronRight } from 'lucide-react'
 import challengeVisual from '../../assets/images/challenge-visual.jpeg'
-import { CountUp, StaggerContainer, StaggerItem } from '../animations'
+import { CountUp, GreenPulse, StaggerContainer, StaggerItem } from '../animations'
 import './Challenge.css'
 
 const statistics = [
@@ -29,12 +29,21 @@ function Challenge() {
       id="pq-challenge"
       aria-labelledby="pq-challenge-title"
     >
+      <GreenPulse className="pq-challenge__ambient-pulse" duration={3.8} />
+      <GreenPulse className="pq-challenge__ambient-sweep" mode="sweep" duration={9.2} delay={0.7} />
       <div className="pq-challenge__inner">
         <motion.img
           className="pq-challenge__visual"
           src={challengeVisual}
           alt=""
           aria-hidden="true"
+          initial={reducedMotion ? false : { opacity: 0, x: 42 }}
+          whileInView={reducedMotion ? undefined : { opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{
+            duration: reducedMotion ? 0 : 0.9,
+            ease: [0.22, 1, 0.36, 1],
+          }}
           style={{ y: reducedMotion ? 0 : visualY, scale: reducedMotion ? 1 : visualScale }}
         />
 

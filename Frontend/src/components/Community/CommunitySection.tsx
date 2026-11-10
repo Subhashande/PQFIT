@@ -7,7 +7,7 @@ import weeklyChallengeImg from '../../assets/images/Weekly_Challenge_P.png';
 import intraCityChallengeImg from '../../assets/images/Intra-City-Challenge.png';
 import gymLeaderboardImg from '../../assets/images/Gym_Leaderboard_R.png';
 import thirtyDayStreakImg from '../../assets/images/30_Day_Streak.png';
-import { FadeUp, StaggerContainer, StaggerItem } from '../animations';
+import { FadeUp, GreenPulse, StaggerContainer, StaggerItem } from '../animations';
 import './CommunitySection.css';
 
 // Little green spark accent doodle as seen in the mockup
@@ -68,6 +68,13 @@ export const CommunitySection: React.FC = () => {
           alt=""
           className="pq-community-bg-img"
           loading="lazy"
+        />
+        <GreenPulse className="pq-community__ambient-pulse" duration={4.8} />
+        <GreenPulse
+          className="pq-community__ambient-sweep"
+          mode="sweep"
+          duration={10}
+          delay={1.4}
         />
       </div>
 

@@ -44,8 +44,8 @@ export const NetworkSection: React.FC = () => {
         {/* ================= LEFT COLUMN: CONTENT ================= */}
         <motion.div
           className="pq-net-content"
-          initial={reducedMotion ? false : { opacity: 0, x: -18 }}
-          animate={reducedMotion || isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -18 }}
+          initial={reducedMotion ? false : { opacity: 0, x: -36 }}
+          animate={reducedMotion || isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -36 }}
           transition={{ duration: reducedMotion ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
           {/* Badge */}
@@ -114,11 +114,11 @@ export const NetworkSection: React.FC = () => {
         <div className="pq-net-visual-space">
           <motion.div
             className="pq-net-diagram"
-            initial={reducedMotion ? false : { opacity: 0, scale: 0.975, y: 12 }}
+            initial={reducedMotion ? false : { opacity: 0, scale: 0.92, y: 24 }}
             animate={
               reducedMotion || isInView
                 ? { opacity: 1, scale: 1, y: 0 }
-                : { opacity: 0, scale: 0.975, y: 12 }
+                : { opacity: 0, scale: 0.92, y: 24 }
             }
             transition={{ duration: reducedMotion ? 0 : 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
@@ -199,8 +199,20 @@ export const NetworkSection: React.FC = () => {
                   initial={reducedMotion ? false : { scale: 0.7, opacity: 0.45 }}
                   animate={
                     isInView && !reducedMotion
-                      ? { scale: [0.8, 1.35, 0.8], opacity: [0.5, 1, 0.5] }
-                      : { scale: 1, opacity: reducedMotion ? 0.9 : 0 }
+                      ? {
+                          scale: [0.8, 1.35, 0.8],
+                          opacity: [0.5, 1, 0.5],
+                          filter: [
+                            'drop-shadow(0 0 2px rgba(34,232,58,0.35))',
+                            'drop-shadow(0 0 7px rgba(34,232,58,0.95))',
+                            'drop-shadow(0 0 2px rgba(34,232,58,0.35))',
+                          ],
+                        }
+                      : {
+                          scale: 1,
+                          opacity: reducedMotion ? 0.9 : 0,
+                          filter: 'drop-shadow(0 0 3px rgba(34,232,58,0.65))',
+                        }
                   }
                   transition={
                     isInView && !reducedMotion
@@ -209,6 +221,11 @@ export const NetworkSection: React.FC = () => {
                           delay: index * 0.16,
                           ease: 'easeInOut',
                           repeat: Infinity,
+                          filter: {
+                            duration: 1.7,
+                            ease: 'easeInOut',
+                            repeat: Infinity,
+                          },
                         }
                       : { duration: 0 }
                   }

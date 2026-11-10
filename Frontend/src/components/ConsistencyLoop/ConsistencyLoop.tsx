@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
-import { FadeUp, StaggerContainer, StaggerItem } from '../animations'
+import { FadeUp, GreenPulse, StaggerContainer, StaggerItem } from '../animations'
 import {
   ArrowRight,
   BarChart3,
@@ -12,7 +12,7 @@ import {
   UsersRound,
 } from 'lucide-react'
 import consistencyBackground from '../../assets/images/consistency-background.png'
-import consistencyPhone from '../../assets/images/consistency-phone.png'
+import consistencyPhone from '../../assets/images/consistency-phone-cutout.png'
 import './ConsistencyLoop.css'
 
 const steps = [
@@ -73,6 +73,13 @@ function ConsistencyLoop() {
       aria-labelledby="pq-consistency-title"
       style={{ backgroundImage: `url(${consistencyBackground})` }}
     >
+      <GreenPulse className="pq-consistency__ambient-pulse" duration={4.1} />
+      <GreenPulse
+        className="pq-consistency__ambient-sweep"
+        mode="sweep"
+        duration={8.8}
+        delay={0.9}
+      />
       <div className="pq-consistency__inner">
         <FadeUp className="pq-consistency__content">
           <div className="pq-consistency__eyebrow">
@@ -108,14 +115,17 @@ function ConsistencyLoop() {
               <defs>
                 <marker
                   id="pq-consistency-arrowhead"
-                  markerWidth="10"
-                  markerHeight="10"
-                  refX="8"
-                  refY="5"
+                  markerWidth="12"
+                  markerHeight="12"
+                  refX="9.5"
+                  refY="6"
                   orient="auto"
                   markerUnits="strokeWidth"
                 >
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" />
+                  <path
+                    d="M 0 2.5 C 3 2.5, 6.5 4, 9.5 6 C 6.5 8, 3 9.5, 0 9.5 C 1.5 7.5, 1.5 4.5, 0 2.5 Z"
+                    fill="currentColor"
+                  />
                 </marker>
               </defs>
               {[
@@ -155,7 +165,7 @@ function ConsistencyLoop() {
                   d={path}
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="7"
+                  strokeWidth="4"
                   strokeLinecap="round"
                   strokeDasharray="1 20"
                   initial={reducedMotion ? false : { opacity: 0, strokeDashoffset: 0 }}
@@ -184,7 +194,7 @@ function ConsistencyLoop() {
                 className="pq-consistency__phone"
                 src={consistencyPhone}
                 alt="PQ FIT mobile app showing a member's consistency score and workout history"
-                initial={reducedMotion ? false : { opacity: 0, scale: 0.96 }}
+                initial={reducedMotion ? false : { opacity: 0, scale: 0.88, y: 26, rotate: -2 }}
                 animate={
                   reducedMotion || isInView
                     ? {
@@ -193,7 +203,7 @@ function ConsistencyLoop() {
                         y: !reducedMotion && isInView ? [0, -15, 0] : 0,
                         rotate: !reducedMotion && isInView ? [0, 0.45, 0] : 0,
                       }
-                    : { opacity: 0, scale: 0.96, y: 0 }
+                    : { opacity: 0, scale: 0.88, y: 26, rotate: -2 }
                 }
                 transition={
                   !reducedMotion && isInView

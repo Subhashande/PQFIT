@@ -2,6 +2,7 @@ export {
   CountUp,
   FadeIn,
   FadeUp,
+  GreenPulse,
   ScaleIn,
   SlideInLeft,
   SlideInRight,

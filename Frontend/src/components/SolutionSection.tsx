@@ -4,7 +4,9 @@ import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { Dumbbell, Flame, BarChart3, Users, ChevronRight } from 'lucide-react';
 import neonBg from '../assets/images/Neon_background.png';
 import smartphoneImg from '../assets/images/smartphone.png';
-import { CountUp, ScaleIn, StaggerContainer, StaggerItem } from './animations';
+import smartphoneMobileImg from '../assets/images/smartphone-mobile.png';
+import { CountUp, GreenPulse, ScaleIn, StaggerContainer, StaggerItem } from './animations';
+import './SolutionSection.css';
 
 export const SolutionSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -36,6 +38,8 @@ export const SolutionSection: React.FC = () => {
 
       {/* Dark Overlay for Depth */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#050B08]/60 via-transparent to-[#050B08]/80 pointer-events-none" />
+      <GreenPulse className="pq-solution__ambient-pulse" duration={4.6} />
+      <GreenPulse className="pq-solution__ambient-sweep" mode="sweep" duration={9.5} delay={1.1} />
 
       {/* Main Grid Content */}
       <div className="relative z-10 max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -43,8 +47,8 @@ export const SolutionSection: React.FC = () => {
         {/* LEFT COLUMN: Headings & Badges */}
         <motion.div
           className="lg:col-span-4 flex flex-col justify-center space-y-6"
-          initial={reducedMotion ? false : { opacity: 0, x: -18 }}
-          animate={reducedMotion || isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -18 }}
+          initial={reducedMotion ? false : { opacity: 0, x: -36 }}
+          animate={reducedMotion || isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -36 }}
           transition={{ duration: reducedMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
           {/* Tag / Badge */}
@@ -85,12 +89,32 @@ export const SolutionSection: React.FC = () => {
                   className="flex flex-col items-center"
                   key={value}
                   initial={reducedMotion ? false : { opacity: 0, scale: 0.78 }}
-                  animate={reducedMotion || isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.78 }}
+                  animate={
+                    reducedMotion || isInView
+                      ? {
+                          opacity: 1,
+                          scale: 1,
+                          filter: !reducedMotion
+                            && isInView
+                            ? [
+                                'drop-shadow(0 0 3px rgba(57,245,61,0.12))',
+                                'drop-shadow(0 0 9px rgba(57,245,61,0.38))',
+                                'drop-shadow(0 0 3px rgba(57,245,61,0.12))',
+                              ]
+                            : 'none',
+                        }
+                      : { opacity: 0, scale: 0.78, filter: 'none' }
+                  }
                   transition={{
                     type: 'spring',
                     stiffness: 160,
                     damping: 16,
                     delay: reducedMotion ? 0 : 0.12 + index * 0.12,
+                    filter: {
+                      duration: 4.6,
+                      ease: 'easeInOut',
+                      repeat: isInView && !reducedMotion ? Infinity : 0,
+                    },
                   }}
                   whileHover={reducedMotion ? undefined : { scale: 1.08, y: -4 }}
                 >
@@ -121,11 +145,24 @@ export const SolutionSection: React.FC = () => {
                         animate={{
                           strokeDashoffset:
                             reducedMotion || isInView ? 176 * (1 - value / 1000) : 176,
-                        }}
+                            filter:
+                              isInView && !reducedMotion
+                                ? [
+                                    `drop-shadow(0 0 4px ${color})`,
+                                    `drop-shadow(0 0 9px ${color})`,
+                                    `drop-shadow(0 0 4px ${color})`,
+                                  ]
+                                : `drop-shadow(0 0 5px ${color})`,
+                          }}
                         transition={{
                           duration: reducedMotion ? 0 : 1.8,
                           delay: reducedMotion ? 0 : 0.3 + index * 0.18,
                           ease: [0.16, 1, 0.3, 1],
+                          filter: {
+                            duration: 4.6,
+                            ease: 'easeInOut',
+                            repeat: isInView && !reducedMotion ? Infinity : 0,
+                          },
                         }}
                         style={{ filter: `drop-shadow(0 0 5px ${color})` }}
                       />
@@ -144,11 +181,14 @@ export const SolutionSection: React.FC = () => {
         {/* CENTER COLUMN: Hero Phone Showcase */}
         <ScaleIn className="lg:col-span-4 flex justify-center items-center relative my-8 lg:my-0">
           <div className="relative max-w-[340px] md:max-w-[380px] drop-shadow-[0_25px_35px_rgba(0,0,0,0.8)]">
-            <img
-              src={smartphoneImg}
-              alt="PQ FIT App Interface"
-              className="w-full h-auto object-contain relative z-10"
-            />
+            <picture className="block w-full">
+              <source media="(max-width: 700px)" srcSet={smartphoneMobileImg} />
+              <img
+                src={smartphoneImg}
+                alt="PQ FIT App Interface"
+                className="w-full h-auto object-contain relative z-10"
+              />
+            </picture>
           </div>
         </ScaleIn>
 

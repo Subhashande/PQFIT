@@ -10,6 +10,22 @@
   font-family: var(--pq-page-font, 'Inter', Arial, sans-serif);
 }
 
+.pq-consistency__ambient-pulse {
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 34% 50%, rgba(57, 245, 61, 0.28), transparent 46%),
+    radial-gradient(ellipse at 82% 28%, rgba(57, 245, 61, 0.14), transparent 38%);
+  mask-image: radial-gradient(ellipse at 47% 50%, #000 0%, #000 45%, transparent 82%);
+}
+
+.pq-consistency__ambient-sweep {
+  top: 12%;
+  bottom: 12%;
+  left: 12%;
+  width: 43%;
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 76%);
+}
+
 .pq-consistency::before {
   position: absolute;
   z-index: -1;
@@ -19,6 +35,7 @@
 }
 
 .pq-consistency__inner {
+  position: relative;
   display: grid;
   grid-template-areas: 'visual content';
   grid-template-columns: minmax(0, 1.8fr) minmax(330px, 0.92fr);
@@ -114,6 +131,7 @@
   position: relative;
   grid-area: visual;
   min-width: 0;
+  isolation: isolate;
 }
 
 .pq-consistency__visual::before {
@@ -138,6 +156,7 @@
 .pq-consistency__stage {
   position: relative;
   z-index: 1;
+  isolation: isolate;
   width: min(100%, 900px);
   aspect-ratio: 900 / 680;
   margin: 0 auto;
@@ -151,13 +170,13 @@
   height: 100%;
   overflow: visible;
   color: #39f53d;
-  filter: drop-shadow(0 0 5px rgba(57, 245, 61, 0.95));
+  filter: drop-shadow(0 0 3px rgba(57, 245, 61, 0.7));
 }
 
 .pq-consistency__arrows path {
   fill: none;
   stroke: currentColor;
-  stroke-width: 4;
+  stroke-width: 2.5;
   stroke-linecap: round;
   marker-end: url(#pq-consistency-arrowhead);
 }
@@ -177,58 +196,6 @@
   width: 100%;
   height: auto;
   object-fit: contain;
-  clip-path: polygon(
-    17% 1%,
-    28% 0%,
-    54% 1%,
-    68% 2%,
-    75% 4%,
-    79% 9%,
-    80% 20%,
-    81% 38%,
-    83% 60%,
-    84% 77%,
-    86% 82%,
-    91% 83%,
-    96% 87%,
-    99% 92%,
-    98% 94%,
-    96% 95.5%,
-    93% 96.2%,
-    90% 97.4%,
-    86% 97.8%,
-    82% 97.4%,
-    78% 96.9%,
-    74% 96.7%,
-    70% 96.6%,
-    66% 97.1%,
-    62% 97.7%,
-    58% 98.1%,
-    54% 98.3%,
-    50% 98.5%,
-    46% 98.5%,
-    42% 98.4%,
-    38% 98.3%,
-    34% 98.2%,
-    30% 98%,
-    26% 97.8%,
-    22% 97.5%,
-    18% 97.2%,
-    14% 96.8%,
-    10% 96.3%,
-    6% 95.7%,
-    3% 95%,
-    0% 93%,
-    3% 91%,
-    10% 88%,
-    18% 85%,
-    23% 82%,
-    23% 73%,
-    22% 62%,
-    21% 49%,
-    20% 35%,
-    18% 19%
-  );
 }
 
 .pq-consistency__steps {

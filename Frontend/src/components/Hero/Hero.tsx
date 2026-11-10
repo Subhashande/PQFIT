@@ -9,6 +9,7 @@ import {
   useTransform,
 } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
+import { GreenPulse } from '../animations'
 import heroAthlete from '../../assets/images/hero-athlete.png'
 import heroBackground from '../../assets/images/hero-bg.jpg'
 import './Hero.css'
@@ -66,6 +67,8 @@ function Hero() {
       onPointerLeave={resetPointer}
     >
       <img className="pq-hero__background" src={heroBackground} alt="" aria-hidden="true" />
+      <GreenPulse className="pq-hero__ambient-pulse" duration={4.2} />
+      <GreenPulse className="pq-hero__ambient-sweep" mode="sweep" duration={8.5} />
       <motion.div
         className="pq-hero__energy-orbit"
         aria-hidden="true"

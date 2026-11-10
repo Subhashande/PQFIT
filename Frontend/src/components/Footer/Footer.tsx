@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import logoMark from '../../assets/images/logo-mark.png';
-import { StaggerContainer, StaggerItem } from '../animations';
+import { GreenPulse, StaggerContainer, StaggerItem } from '../animations';
 import './Footer.css';
 
 // Crisp, lightweight social icons exactly matching the circular outline design
@@ -46,6 +46,7 @@ export const Footer: React.FC = () => {
 
   return (
     <StaggerContainer as="footer" className="pq-footer-section" role="contentinfo">
+      <GreenPulse className="pq-footer__ambient-pulse" duration={5} />
       <div className="pq-footer-container">
         {/* ================= MAIN 5-COLUMN FOOTER ================= */}
         <StaggerContainer className="pq-footer-main" staggerDelay={0.08}>

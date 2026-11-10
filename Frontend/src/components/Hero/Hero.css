@@ -31,6 +31,23 @@
   z-index: 1;
 }
 
+.pq-hero__ambient-pulse {
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 52% 64%, rgba(57, 245, 61, 0.36), transparent 48%),
+    radial-gradient(ellipse at 77% 73%, rgba(57, 245, 61, 0.16), transparent 38%);
+  mask-image: radial-gradient(ellipse at 61% 65%, #000 0%, #000 45%, transparent 75%);
+}
+
+.pq-hero__ambient-sweep {
+  top: 8%;
+  bottom: 4%;
+  left: 28%;
+  z-index: 0;
+  width: 46%;
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 75%);
+}
+
 .pq-hero__energy-orbit {
   position: absolute;
   z-index: 1;
@@ -261,13 +278,14 @@
   flex-direction: column;
   align-items: flex-end;
   margin: 30px 0 0;
-  color: var(--pq-neon);
+  color: #9dff9d;
   font-family: var(--pq-condensed-font);
   font-size: 24px;
   line-height: 1.25;
   letter-spacing: -0.01em;
   font-weight: 400;
   text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(57, 245, 61, 0.55), 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
 @media (max-width: 1439px) {

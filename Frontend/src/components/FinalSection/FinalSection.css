@@ -48,6 +48,15 @@
   pointer-events: none;
 }
 
+.pq-future-hero-sweep {
+  top: 8%;
+  bottom: 8%;
+  left: 44%;
+  z-index: 1;
+  width: 31%;
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 78%);
+}
+
 /* Mobile Gradient Overlay so text is 100% legible on narrow viewports */
 .pq-future-hero-overlay {
   position: absolute;

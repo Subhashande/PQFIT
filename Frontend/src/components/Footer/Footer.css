@@ -27,7 +27,16 @@
   pointer-events: none;
 }
 
+.pq-footer__ambient-pulse {
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(57, 245, 61, 0.14), transparent 42%),
+    radial-gradient(ellipse at 12% 100%, rgba(57, 245, 61, 0.07), transparent 30%);
+}
+
 .pq-footer-container {
+  position: relative;
+  z-index: 1;
   max-width: 1440px;
   margin: 0 auto;
   padding: 0 clamp(16px, 4vw, 64px);
@@ -236,4 +245,3 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-

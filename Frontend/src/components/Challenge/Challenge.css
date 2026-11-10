@@ -14,6 +14,28 @@
   --pq-challenge-label: #6b7280;
 }
 
+.pq-challenge__ambient-pulse {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 46%;
+  background:
+    radial-gradient(ellipse at 72% 45%, rgba(57, 245, 61, 0.42), transparent 62%),
+    radial-gradient(ellipse at 98% 90%, rgba(57, 245, 61, 0.24), transparent 45%);
+  mask-image: linear-gradient(90deg, transparent, #000 20%, #000 88%, transparent);
+  z-index: 2;
+}
+
+.pq-challenge__ambient-sweep {
+  top: 8%;
+  right: 0;
+  bottom: 8%;
+  left: 57%;
+  z-index: 2;
+  width: 22%;
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 78%);
+}
+
 .pq-challenge__inner {
   position: relative;
   width: min(100%, 1440px);
@@ -197,6 +219,21 @@
 
 /* Laptop / tablet: single column flow, visual moved below the copy. */
 @media (max-width: 1023px) {
+  .pq-challenge__ambient-pulse {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    height: 36%;
+    mask-image: linear-gradient(180deg, transparent, #000 18%, #000 90%, transparent);
+  }
+
+  .pq-challenge__ambient-sweep {
+    top: auto;
+    bottom: 0;
+    left: 20%;
+    height: 36%;
+  }
+
   .pq-challenge__inner {
     display: flex;
     flex-direction: column;
@@ -218,6 +255,7 @@
     position: static;
     order: 2;
     width: calc(100% + 64px);
+    max-width: none;
     height: auto;
     /* The composite is shown whole, never re-cropped. */
     aspect-ratio: 1672 / 941;
@@ -307,6 +345,7 @@
 
   .pq-challenge__visual {
     width: calc(100% + 32px);
+    max-width: none;
     aspect-ratio: 1672 / 941;
     margin: 26px -16px 0;
   }

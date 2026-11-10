@@ -1,0 +1,15 @@
+.pq-solution__ambient-pulse {
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 76% 48%, rgba(57, 245, 61, 0.3), transparent 42%),
+    radial-gradient(ellipse at 24% 86%, rgba(57, 245, 61, 0.14), transparent 38%);
+  mask-image: radial-gradient(ellipse at 68% 50%, #000 0%, #000 36%, transparent 78%);
+}
+
+.pq-solution__ambient-sweep {
+  top: 8%;
+  bottom: 8%;
+  left: 44%;
+  width: 30%;
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 78%);
+}

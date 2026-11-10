@@ -10,6 +10,7 @@ import {
   type Variants,
 } from 'framer-motion'
 import type { ReactNode } from 'react'
+import './GreenPulse.css'
 
 type MotionTag = 'a' | 'article' | 'div' | 'footer' | 'h2' | 'img' | 'p' | 'section'
 
@@ -50,11 +51,11 @@ const createRevealVariants = (
   const hidden = reducedMotion
     ? { opacity: 1, x: 0, y: 0, scale: 1 }
     : {
-        fadeUp: { opacity: 0, y: 24 },
+      fadeUp: { opacity: 0, y: 32 },
         fadeIn: { opacity: 0 },
-        slideInLeft: { opacity: 0, x: -24 },
-        slideInRight: { opacity: 0, x: 24 },
-        scaleIn: { opacity: 0, scale: 0.96 },
+      slideInLeft: { opacity: 0, x: -36 },
+      slideInRight: { opacity: 0, x: 36 },
+      scaleIn: { opacity: 0, y: 16, scale: 0.9 },
       }[preset]
 
   const visible = reducedMotion
@@ -139,6 +140,59 @@ export function ScaleIn(props: RevealProps) {
   return <Reveal {...props} preset="scaleIn" />
 }
 
+type GreenPulseProps = {
+  className: string
+  delay?: number
+  duration?: number
+  mode?: 'pulse' | 'sweep'
+}
+
+export function GreenPulse({
+  className,
+  delay = 0,
+  duration = 4,
+  mode = 'pulse',
+}: GreenPulseProps) {
+  const ref = useRef<HTMLDivElement>(null)
+  const isInView = useInView(ref, { margin: '80px 0px', once: false })
+  const reducedMotion = useReducedMotion() ?? false
+
+  const animate =
+    mode === 'pulse'
+      ? reducedMotion
+        ? { opacity: 0.18 }
+        : isInView
+        ? { opacity: [0.12, 0.64, 0.12] }
+          : { opacity: 0.12 }
+      : reducedMotion || !isInView
+        ? { opacity: 0, x: '-120%' }
+        : { opacity: [0, 0.5, 0], x: ['-120%', '360%'] }
+
+  const transition =
+    reducedMotion || !isInView
+      ? { duration: 0 }
+      : mode === 'pulse'
+        ? { duration, delay, ease: 'easeInOut' as const, repeat: Infinity }
+        : {
+            duration,
+            delay,
+            ease: 'easeInOut' as const,
+            repeat: Infinity,
+            repeatDelay: 1.4,
+          }
+
+  return (
+    <motion.div
+      ref={ref}
+      className={`pq-green-${mode} ${className}`}
+      aria-hidden="true"
+      initial={false}
+      animate={animate}
+      transition={transition}
+    />
+  )
+}
+
 type StaggerContainerProps = Omit<RevealProps, 'alt' | 'duration' | 'src' | 'loading'> & {
   staggerDelay?: number
 }
@@ -195,7 +249,7 @@ export function StaggerItem({
   const variants: Variants = {
     hidden: reducedMotion
       ? { opacity: 1, y: 0, scale: 1, rotate: 0 }
-      : { opacity: 0, y: 30, scale: 0.92, rotate: 1.2 },
+      : { opacity: 0, y: 36, scale: 0.92, rotate: 1.2 },
     visible: {
       opacity: 1,
       y: 0,

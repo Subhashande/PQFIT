@@ -3,6 +3,7 @@ import React from 'react'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { ChevronRight } from 'lucide-react'
 import neonPortraitBg from '../../assets/images/Neon_Green_Gym_Portrait.png'
+import { GreenPulse } from '../animations'
 import './FinalSection.css'
 
 export const FinalSection: React.FC = () => {
@@ -30,9 +31,15 @@ export const FinalSection: React.FC = () => {
           }
           transition={
             isInView && !reducedMotion
-              ? { duration: 8, ease: 'easeInOut', repeat: Infinity }
+              ? { duration: 4.3, ease: 'easeInOut', repeat: Infinity }
               : { duration: 0 }
           }
+        />
+        <GreenPulse
+          className="pq-future-hero-sweep"
+          mode="sweep"
+          duration={7.8}
+          delay={0.4}
         />
         <div className="pq-future-hero-overlay" />
       </div>
@@ -103,6 +110,24 @@ export const FinalSection: React.FC = () => {
             <motion.a
               href="#join"
               className="pq-future-primary-cta"
+              animate={
+                isInView && !reducedMotion
+                  ? {
+                      boxShadow: [
+                        '0 4px 20px rgba(57,245,61,0.26)',
+                        '0 6px 30px rgba(57,245,61,0.58)',
+                        '0 4px 20px rgba(57,245,61,0.26)',
+                      ],
+                    }
+                  : undefined
+              }
+              transition={{
+                boxShadow: {
+                  duration: 3.6,
+                  ease: 'easeInOut',
+                  repeat: isInView && !reducedMotion ? Infinity : 0,
+                },
+              }}
               whileHover={reducedMotion ? undefined : { scale: 1.06, y: -5 }}
               whileTap={reducedMotion ? undefined : { scale: 0.97 }}
             >
